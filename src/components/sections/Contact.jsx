@@ -46,17 +46,20 @@ const Contact = () => {
     return (
         <section id="contact" className="relative py-20 bg-black overflow-hidden">
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 opacity-30 rounded-full blur-3xl" />
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 opacity-30 rounded-full blur-3xl" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 opacity-30 rounded-full blur-3xl" />
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }} />
+                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }} />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20010' }} />
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <FadeIn delay={0}>
                     <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-                            <MessageSquare className="w-4 h-4 text-primary" />
-                            <span className="text-sm text-primary font-medium tracking-wider uppercase">Get In Touch</span>
+                        <div
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                            style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
+                        >
+                            <MessageSquare className="w-4 h-4" style={{ color: '#FFB200' }} />
+                            <span className="text-sm font-medium tracking-wider uppercase" style={{ color: '#FFB200' }}>Get In Touch</span>
                         </div>
                         <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4">
                             Let's Work Together
@@ -82,7 +85,8 @@ const Contact = () => {
                                         name="name"
                                         value={formData.name}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
+                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300"
+                                        style={{ '--tw-ring-color': '#FFB20050' }}
                                         placeholder="Your name"
                                     />
                                 </div>
@@ -96,7 +100,8 @@ const Contact = () => {
                                         name="email"
                                         value={formData.email}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300"
+                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300"
+                                        style={{ '--tw-ring-color': '#FFB20050' }}
                                         placeholder="your.email@example.com"
                                     />
                                 </div>
@@ -111,14 +116,20 @@ const Contact = () => {
                                         value={formData.message}
                                         onChange={handleChange}
                                         rows={5}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none"
+                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300 resize-none"
+                                        style={{ '--tw-ring-color': '#FFB20050' }}
                                         placeholder="Tell me about your project...."
                                     />
                                 </div>
 
                                 <button
                                     type="submit"
-                                    className="w-full px-6 py-3 bg-linear-to-r from-primary/10 to-primary text-white font-medium rounded-xl hover:shadow-2xl hover:shadow-primary/30 transition-all duration-300 flex items-center justify-center gap-2 group"
+                                    className="w-full px-6 py-3 font-bold rounded-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 group"
+                                    style={{
+                                        backgroundColor: '#FFB200',
+                                        color: '#00214D',
+                                        '--tw-shadow-color': '#FFB20030'
+                                    }}
                                 >
                                     <span>Send Message</span>
                                     <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
@@ -153,10 +164,21 @@ const Contact = () => {
                             {/* Info Cards */}
                             <div className="space-y-4">
                                 {/* Email Card */}
-                                <div className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300">
+                                <div
+                                    className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
+                                    onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
+                                    onMouseLeave={e => e.currentTarget.style.borderColor = ''}
+                                >
                                     <div className="flex items-start gap-4">
-                                        <div className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border border-primary/30 rounded-xl">
-                                            <Mail className="w-6 h-6 text-primary" />
+                                        <div
+                                            className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border rounded-xl"
+                                            style={{
+                                                '--tw-gradient-from': '#FFB20020',
+                                                '--tw-gradient-to': '#FFB20020',
+                                                borderColor: '#FFB20030'
+                                            }}
+                                        >
+                                            <Mail className="w-6 h-6" style={{ color: '#FFB200' }} />
                                         </div>
                                         <div className="flex-1">
                                             <p className="text-sm text-white/60 mb-1">Email</p>
@@ -168,21 +190,44 @@ const Contact = () => {
                                             </a>
                                         </div>
                                     </div>
-                                    <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none" />
+                                    <div
+                                        className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
+                                        style={{
+                                            '--tw-gradient-from': '#FFB20000',
+                                            '--tw-gradient-to': '#FFB20000'
+                                        }}
+                                    />
                                 </div>
 
                                 {/* Location Card */}
-                                <div className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300">
+                                <div
+                                    className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
+                                    onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
+                                    onMouseLeave={e => e.currentTarget.style.borderColor = ''}
+                                >
                                     <div className="flex items-start gap-4">
-                                        <div className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border border-primary/30 rounded-xl">
-                                            <MapPin className="w-6 h-6 text-primary" />
+                                        <div
+                                            className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border rounded-xl"
+                                            style={{
+                                                '--tw-gradient-from': '#FFB20020',
+                                                '--tw-gradient-to': '#FFB20020',
+                                                borderColor: '#FFB20030'
+                                            }}
+                                        >
+                                            <MapPin className="w-6 h-6" style={{ color: '#FFB200' }} />
                                         </div>
                                         <div className="flex-1">
                                             <p className="text-sm text-white/60 mb-1">Location</p>
                                             <p className="text-white font-medium">{PERSONAL_INFO.location}</p>
                                         </div>
                                     </div>
-                                    <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none" />
+                                    <div
+                                        className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
+                                        style={{
+                                            '--tw-gradient-from': '#FFB20000',
+                                            '--tw-gradient-to': '#FFB20000'
+                                        }}
+                                    />
                                 </div>
                             </div>
 
@@ -198,9 +243,16 @@ const Contact = () => {
                                                 href={url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 hover:border-primary/50 hover:scale-110 transition-all duration-300 group"
+                                                className="p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 hover:scale-110 transition-all duration-300 group"
+                                                onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20080'}
+                                                onMouseLeave={e => e.currentTarget.style.borderColor = ''}
                                             >
-                                                <Icon className="w-6 h-6 text-white/60 group-hover:text-primary transition-colors" />
+                                                <Icon
+                                                    className="w-6 h-6 text-white/60 transition-colors"
+                                                    style={{ color: undefined }}
+                                                    onMouseEnter={e => e.currentTarget.style.color = '#FFB200'}
+                                                    onMouseLeave={e => e.currentTarget.style.color = ''}
+                                                />
                                             </a>
                                         ) : null;
                                     })}

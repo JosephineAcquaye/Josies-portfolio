@@ -16,7 +16,15 @@ const Hero = () => {
                         {/*Left Column - Content */}
                         <div className="text-left">
                             <FadeIn delay={0}>
-                              <div className="inline-flex items-center gap-2.5 px-[18px] py-[11px] mb-8 bg-linear-to-r from-primary/10 via-primary/15 to-primary/20 border border-primary/20 rounded-full">
+                              <div
+                                className="inline-flex items-center gap-2.5 px-[18px] py-[11px] mb-8 bg-linear-to-r from-primary/10 via-primary/15 to-primary/20 border rounded-full"
+                                style={{
+                                    '--tw-gradient-from': '#FFB20010',
+                                    '--tw-gradient-via': '#FFB20015',
+                                    '--tw-gradient-to': '#FFB20020',
+                                    borderColor: '#FFB20020'
+                                }}
+                              >
                                 <Star className="w-4 h-4 text-white fill-white" />
                                 <span className="text-xs md:text-sm text-white tracking-[1.2px]">
                                     {PERSONAL_INFO.title} | Based in {PERSONAL_INFO.location}
@@ -41,7 +49,10 @@ const Hero = () => {
                                 onClick={() => scrollToSection('contact')}
                                 className="inline-flex items-center gap-0 mb-12 group"
                                 >
-                                    <div className="relative z-10 bg-white text-[#212121] rounded-[17px] px-[26px] py-[13px] text-base font-medium border border-white">
+                                    <div
+                                        className="relative z-10 rounded-[17px] px-[26px] py-[13px] text-base font-bold border"
+                                        style={{ backgroundColor: '#FFB200', color: '#00214D', borderColor: '#FFB200' }}
+                                    >
                                         Get in Touch
                                     </div>
                                     </button>
@@ -51,7 +62,7 @@ const Hero = () => {
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-10 max-w-full">
                                     {ABOUT_STATS.map((stat, index) => (
                                         <div key={index} className="text-left border-r border-white/50 pr-10 last:border-r-0">
-                                            <div className="text-2xl font-normal text-primary mb-[8px] font-mono">
+                                            <div className="text-2xl font-normal mb-[8px] font-mono" style={{ color: '#FFB200' }}>
                                                 {stat.value}
                                             </div>
                                             <p className="text-sm text-white leading-snug">
@@ -68,7 +79,14 @@ const Hero = () => {
                       <div className="relative">
                         <div className="relative overflow-hidden rounded-2xl aspect-4/5 max-w-[500px] ml-auto group">
                             <div className="absolute inset-0 rounded-2xl overflow-hidden">
-                                <div className="absolute inset-[-2px] bg-linear-to-r from-primary/20 via-primary/10 to-primary animate-spin-slow rounded-2xl">
+                                <div
+                                    className="absolute inset-[-2px] bg-linear-to-r from-primary/20 via-primary/10 to-primary animate-spin-slow rounded-2xl"
+                                    style={{
+                                        '--tw-gradient-from': '#FFB20020',
+                                        '--tw-gradient-via': '#FFB20010',
+                                        '--tw-gradient-to': '#FFB200'
+                                    }}
+                                >
 
                                 </div>
                             </div>
@@ -87,19 +105,19 @@ const Hero = () => {
                         <FadeIn delay={500}>
                             <div className="flex items-center gap-4 bg-black/40 backdrop-blur-sm border border-white/10 rounded-full px-6 py-3">
                                 <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                                    <SiReact className="w-full h-full text-primary"/>
+                                    <SiReact className="w-full h-full" style={{ color: '#FFB200' }}/>
                                     </div>
 
                                     <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transform duration-300">
-                                        <SiNextdotjs className="w-full h-full text-primary"/>
+                                        <SiNextdotjs className="w-full h-full" style={{ color: '#FFB200' }}/>
                                     </div>
 
                                     <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transform duration-300">
-                                        <SiNodedotjs className="w-full h-full text-primary"/>
+                                        <SiNodedotjs className="w-full h-full" style={{ color: '#FFB200' }}/>
                                     </div>
 
                                     <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transform duration-300">
-                                        <SiTailwindcss className="w-full h-full text-primary"/>
+                                        <SiTailwindcss className="w-full h-full" style={{ color: '#FFB200' }}/>
                                     </div>
                             </div>
                             </FadeIn>
@@ -114,7 +132,7 @@ const Hero = () => {
                     onClick={() => scrollToSection('about')}
                     className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
               >
-                    <ChevronDown className="w-8 h-8 text-primary" />
+                    <ChevronDown className="w-8 h-8" style={{ color: '#FFB200' }} />
               </button>
              </section>
     )

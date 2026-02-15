@@ -28,12 +28,15 @@ const About = () => {
                     <div className="flex flex-col gap-12">
                         <div className="flex flex-col gap-8">
                             <FadeIn delay={60}>
-                                <div className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-primary/30 bg-primary/10 rounded-full w-fit">
-                                    <Code2 className="w-4 h-4 text-primary" />
-                                    <span className="text-sm text-primary font-medium">
+                                <div
+                                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full w-fit"
+                                    style={{ border: '1px solid #FFB20030', backgroundColor: '#FFB20010' }}
+                                >
+                                    <Code2 className="w-4 h-4" style={{ color: '#FFB200' }} />
+                                    <span className="text-sm font-medium" style={{ color: '#FFB200' }}>
                                         Full-Stack Developer
                                     </span>
-                                    <Sparkles className="w-4 h-4 text-primary" />
+                                    <Sparkles className="w-4 h-4" style={{ color: '#FFB200' }} />
                                 </div>
                             </FadeIn>
 
@@ -58,7 +61,10 @@ const About = () => {
                             <div className="grid grid-cols-3 gap-8">
                                 {ABOUT_STATS.map((stat, index) => (
                                     <div key={index} className="relative">
-                                        <div className="absolute -left-4 top-0 w-1 h-full bg-linear-to-b from-primary via-primary/50 to-primary/20 rounded-full"></div>
+                                        <div
+                                            className="absolute -left-4 top-0 w-1 h-full bg-linear-to-b from-primary via-primary/50 to-primary/20 rounded-full"
+                                            style={{ '--tw-gradient-from': '#FFB200', '--tw-gradient-via': '#FFB20080', '--tw-gradient-to': '#FFB20033' }}
+                                        ></div>
                                         <div className="text-3xl font-normal text-white mb-2 font-mono">
                                             {stat.value}
                                         </div>
@@ -73,7 +79,8 @@ const About = () => {
                         <FadeIn delay={400}>
                             <button
                                 onClick={() => window.open(PERSONAL_INFO.resume, '_blank')}
-                                className="inline-flex items-center gap-3 bg-white hover:bg-white/90 text-black rounded-full px-8 py-4 text-base font-medium transition-all duration-300 w-fit group"
+                                className="inline-flex items-center gap-3 hover:bg-white/90 rounded-full px-8 py-4 text-base font-medium transition-all duration-300 w-fit group"
+                                style={{ backgroundColor: '#FFB200', color: '#00214D' }}
                             >
                                 <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform duration-300" />
                                 Download Resume
@@ -85,11 +92,19 @@ const About = () => {
                  <FadeIn delay={200}>
                     <div className="grid grid-cols-2 gap-4">
                        <div className="col-span-2 relative group">
-                         <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
-                         <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300">
+                         <div
+                             className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+                             style={{ '--tw-gradient-from': '#FFB20010', '--tw-gradient-to': '#FFB20005' }}
+                         ></div>
+                         <div
+                             className="relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
+                             style={{ '--hover-border-color': '#FFB20030' }}
+                             onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
+                             onMouseLeave={e => e.currentTarget.style.borderColor = ''}
+                         >
                             <div className="flex items-start gap-4">
-                                <div className="p-3 bg-primary/10 rounded-xl">
-                                    <Code2 className="w-6 h-6 text-primary"/>
+                                <div className="p-3 rounded-xl" style={{ backgroundColor: '#FFB20010' }}>
+                                    <Code2 className="w-6 h-6" style={{ color: '#FFB200' }}/>
                                 </div>
                                 <div className="flex-1">
                                     <h3 className="text-lg font-semibold text-white mb-2 ">Expertise</h3>
@@ -104,10 +119,13 @@ const About = () => {
 
 
                 <div className="relative group">
-                    <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
+                    <div
+                        className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+                        style={{ '--tw-gradient-from': '#FFB20010', '--tw-gradient-to': '#FFB20005' }}
+                    ></div>
                     <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border duration-300 h-full">
-                        <div className="p-3 bg-primary/10 rounded-xl w-fit mb-4">
-                            <Sparkles className="w-5 h-5 text-primary"/>
+                        <div className="p-3 rounded-xl w-fit mb-4" style={{ backgroundColor: '#FFB20010' }}>
+                            <Sparkles className="w-5 h-5" style={{ color: '#FFB200' }}/>
                         </div>
                         <h3 className="text-base font-semibold text-white mb-2">Clean Code</h3>
                         <p className="text-sm text-white/70 leading-relaxed">
@@ -117,10 +135,13 @@ const About = () => {
                 </div>
 
                 <div className="relative group">
-                    <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
+                    <div
+                        className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+                        style={{ '--tw-gradient-from': '#FFB20010', '--tw-gradient-to': '#FFB20005' }}
+                    ></div>
                     <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border duration-300 h-full">
-                        <div className="p-3 bg-primary/10 rounded-xl w-fit mb-4">
-                            <Download className="w-5 h-5 text-primary"/> 
+                        <div className="p-3 rounded-xl w-fit mb-4" style={{ backgroundColor: '#FFB20010' }}>
+                            <Download className="w-5 h-5" style={{ color: '#FFB200' }}/> 
                         </div>
                         <h3 className="text-base font-semibold text-white mb-2">Performance</h3>
                         <p className="text-sm text-white/70 leading-relaxed">
@@ -130,19 +151,26 @@ const About = () => {
                 </div>
 
                 <div className="col-span-2 relative group">
-                    <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
-                    <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300">
+                    <div
+                        className="absolute inset-0 bg-linear-to-br from-primary/10 to-primary/5 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"
+                        style={{ '--tw-gradient-from': '#FFB20010', '--tw-gradient-to': '#FFB20005' }}
+                    ></div>
+                    <div
+                        className="relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
+                        onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
+                        onMouseLeave={e => e.currentTarget.style.borderColor = ''}
+                    >
                         <div className="grid grid-cols-3 gap-6 text-center">
                             <div>
-                                <div className="text-2xl font-bold text-primary mb-1">100%</div>
+                                <div className="text-2xl font-bold mb-1" style={{ color: '#FFB200' }}>100%</div>
                                 <div className="text-xs text-white/60">Client Satisfaction</div>
                             </div>
                         <div>
-                            <div className="text-2xl font-bold text-primary mb-1">24/7</div>
+                            <div className="text-2xl font-bold mb-1" style={{ color: '#FFB200' }}>24/7</div>
                             <div className="text-xs text-white/60">Support Available</div>
                         </div>
                        <div>
-                            <div className="text-2xl font-bold text-primary mb-1">Fast</div>
+                            <div className="text-2xl font-bold mb-1" style={{ color: '#FFB200' }}>Fast</div>
                             <div className="text-xs text-white/60">Delivery Time</div>
                         </div>
                     </div>
@@ -168,14 +196,19 @@ const About = () => {
                             {skills.map((skill, index) => (
                                <div
                                 key={index}
-                                className="group relative bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/50 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:scale-105"
+                                className="group relative bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:scale-105"
+                                onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20080'}
+                                onMouseLeave={e => e.currentTarget.style.borderColor = ''}
                                >
-                                    <skill.icon className="text-3xl text-primary " />
+                                    <skill.icon className="text-3xl" style={{ color: '#FFB200' }} />
                                     <div className="text-sm text-white/80 font-medium text-center">
                                         {skill.name}
                                     </div>
                                     {/*Hover Glow Effect*/}
-                                    <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:to-primary/10 rounded-2xl transition-all duration-300"></div>
+                                    <div
+                                        className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:to-primary/10 rounded-2xl transition-all duration-300"
+                                        style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20010' }}
+                                    ></div>
                                </div> 
                             ))}
                         </div>

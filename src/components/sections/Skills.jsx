@@ -38,7 +38,7 @@ const Skills = () => {
     //Get level color
     const getLevelColor = (level) => {
         const colors = {
-            'Expert': 'text-[#8DFF69] bg-[#8DFF69]/20 border-[#8DFF69]/30',
+            'Expert': 'text-[#FFB200] bg-[#FFB200]/20 border-[#FFB200]/30',
             'Advanced': 'text-cyan-400 bg-cyan-500/20 border-cyan-500/30',
             'Intermediate': 'text-emerald-400 bg-emerald-500/20 border-emerald-500/30',
         };
@@ -49,16 +49,19 @@ const Skills = () => {
         <section id="skills" className="relative py-20 bg-black overflow-hidden">
             {/*Animated Background Gradients*/}
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50"></div>
-                <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50"></div>
+                <div className="absolute top-1/4 left-0 w-96 h-96 rounded-full blur-3xl opacity-50" style={{ backgroundColor: '#FFB20010' }}></div>
+                <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full blur-3xl opacity-50" style={{ backgroundColor: '#FFB20010' }}></div>
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <FadeIn delay={100}>
                     <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-                            <Icons.Sparkles className="w-4 h-4 text-primary" />
-                            <span className="text-sm text-primary font-medium">My Expertise</span>
+                        <div
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                            style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
+                        >
+                            <Icons.Sparkles className="w-4 h-4" style={{ color: '#FFB200' }} />
+                            <span className="text-sm font-medium" style={{ color: '#FFB200' }}>My Expertise</span>
                         </div>
                         <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4">
                             Skills & Technologies
@@ -73,9 +76,16 @@ const Skills = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {Object.entries(skillCategories).map(([category, categorySkills], categoryIndex) => (
                         <FadeIn key={category} delay={categoryIndex * 100}>
-                            <div className="relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300 group">
+                            <div
+                                className="relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300 group"
+                                onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
+                                onMouseLeave={e => e.currentTarget.style.borderColor = ''}
+                            >
                                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
-                                    <div className="w-1 h-8 bg-linear-to-b from-primary/30 to-primary/10 rounded-full"></div>
+                                    <div
+                                        className="w-1 h-8 bg-linear-to-b from-primary/30 to-primary/10 rounded-full"
+                                        style={{ '--tw-gradient-from': '#FFB20030', '--tw-gradient-to': '#FFB20010' }}
+                                    ></div>
                                     <h3 className="text-xl font-medium text-white">{category}</h3>
                                 </div>
                            
@@ -90,7 +100,7 @@ const Skills = () => {
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-3">
                                                         <div className="p-2 bg-white/5 rounded-lg">
-                                                            <IconComponent className="w-4 h-4 text-primary" />
+                                                            <IconComponent className="w-4 h-4" style={{ color: '#FFB200' }} />
                                                         </div>
                                                         <div className="text-sm font-medium text-white">
                                                             {skill.name}
@@ -108,7 +118,11 @@ const Skills = () => {
                                                 <div className="relative h-1.5 bg-white/5 rounded-full overflow-hidden">
                                                     <div 
                                                         className="absolute top-0 left-0 h-full bg-linear-to-r from-primary/10 to-primary/80 rounded-full transition-all duration-1000 ease-out"
-                                                        style={{ width: `${proficiency}%`}} 
+                                                        style={{
+                                                            width: `${proficiency}%`,
+                                                            '--tw-gradient-from': '#FFB20010',
+                                                            '--tw-gradient-to': '#FFB200CC'
+                                                        }}
                                                     ></div>
                                                 </div>
                                             </div>
@@ -117,7 +131,10 @@ const Skills = () => {
                                 </div>
 
                                 {/*Hover Glow Effect*/}
-                                <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"></div>
+                                <div
+                                    className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
+                                    style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
+                                ></div>
                             </div>
                         </FadeIn>
                     ))}

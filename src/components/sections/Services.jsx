@@ -7,9 +7,9 @@ import FadeIn from "../animations/FadeIn";
 const Services = () => {
     return <section id="services" className="relative py-20 bg-black overflow-hidden">
                 <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 opacity-20 rounded-full blur-3xl"/>
-                    <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 opacity-20 rounded-full blur-3xl"/>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/20 opacity-20 rounded-full blur-3xl"/>
+                    <div className="absolute top-1/4 left-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
+                    <div className="absolute bottom-1/4 right-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
                 </div>
 
             <div
@@ -26,9 +26,12 @@ const Services = () => {
                  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <FadeIn delay={0}>
                          <div className="text-center mb-16">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-                                <Wrench className="w-4 h-4 text-primary" />
-                                <span className="text-sm text-primary font-medium tracking-wider uppercase">What I offer</span>
+                            <div
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                                style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
+                            >
+                                <Wrench className="w-4 h-4" style={{ color: '#FFB200' }} />
+                                <span className="text-sm font-medium tracking-wider uppercase" style={{ color: '#FFB200' }}>What I offer</span>
                             </div>
                          
                          <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4 max-w-2xl mx-auto">
@@ -45,15 +48,28 @@ const Services = () => {
                             const IconComponent = Icons[service.icon] || Icons.Code2;
                             return (
                                 <FadeIn key={service.id} delay={100 + index * 100}>
-                                    <div className="group relative bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-primary/30 transition-all duration-300 h-full min-h-[280px] flex flex-col">
+                                    <div
+                                        className="group relative bg-white/5 border border-white/10 rounded-3xl p-8 transition-all duration-300 h-full min-h-[280px] flex flex-col"
+                                        onMouseEnter={e => {
+                                            e.currentTarget.style.borderColor = '#FFB20030';
+                                            e.currentTarget.querySelector('h3').style.color = '#FFB200';
+                                        }}
+                                        onMouseLeave={e => {
+                                            e.currentTarget.style.borderColor = '';
+                                            e.currentTarget.querySelector('h3').style.color = '';
+                                        }}
+                                    >
                                         <div className="mb-6">
-                                            <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                                <IconComponent className="w-8 h-8 text-primary" />
+                                            <div
+                                                className="w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+                                                style={{ backgroundColor: '#FFB20020', border: '1px solid #FFB20030' }}
+                                            >
+                                                <IconComponent className="w-8 h-8" style={{ color: '#FFB200' }} />
                                             </div>
                                         </div>
 
                                         <div className="flex-1">
-                                            <h3 className="text-2xl font-semibold text-white mb-3 group-hover:text-primary transition-colors duration-300">
+                                            <h3 className="text-2xl font-semibold text-white mb-3 transition-colors duration-300">
                                                 {service.title}
                                             </h3>
                                             <p className="text-white/60 leading-relaxed">
@@ -61,7 +77,10 @@ const Services = () => {
                                             </p>
                                         </div>
 
-                                        <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-3xl transition-all duration-300 pointer-events-none">
+                                        <div
+                                            className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-3xl transition-all duration-300 pointer-events-none"
+                                            style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
+                                        >
                                         </div>
                                     </div>
                                 </FadeIn>
@@ -74,15 +93,28 @@ const Services = () => {
                             const IconComponent = Icons[service.icon] || Icons.Code2;
                             return (
                                 <FadeIn key={service.id} delay={300 + index * 100}>
-                                    <div className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/30 transition-all duration-300 h-full">
+                                    <div
+                                        className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300 h-full"
+                                        onMouseEnter={e => {
+                                            e.currentTarget.style.borderColor = '#FFB20030';
+                                            e.currentTarget.querySelector('h3').style.color = '#FFB200';
+                                        }}
+                                        onMouseLeave={e => {
+                                            e.currentTarget.style.borderColor = '';
+                                            e.currentTarget.querySelector('h3').style.color = '';
+                                        }}
+                                    >
                                         <div className="mb-4">
-                                            <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                                <IconComponent className="w-6 h-6 text-primary" />
+                                            <div
+                                                className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+                                                style={{ backgroundColor: '#FFB20020', border: '1px solid #FFB20030' }}
+                                            >
+                                                <IconComponent className="w-6 h-6" style={{ color: '#FFB200' }} />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-[#A8FF8D] transition-colors duration-300">
+                                            <h3 className="text-lg font-semibold text-white mb-2 transition-colors duration-300">
                                                 {service.title}
                                             </h3>
                                             <p className="text-sm text-white/60 leading-relaxed line-clamp-3">
@@ -90,7 +122,10 @@ const Services = () => {
                                             </p>
                                         </div>
 
-                                        <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none">             
+                                        <div
+                                            className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
+                                            style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
+                                        >
                                         </div>                               
                                     </div>
                                 </FadeIn>

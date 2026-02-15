@@ -56,17 +56,20 @@ const Projects = () => {
     return (
         <section id="projects" className="relative py-20 bg-black overflow-hidden">
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/20 opacity-20 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-primary/20 opacity-50 rounded-full blur-3xl"></div>
-                <div className="absolute top-1/2 right-1/3 w-96 h-96 bg-primary/20 opacity-50 rounded-full blur-3xl"></div>
+                <div className="absolute top-1/3 right-0 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}></div>
+                <div className="absolute bottom-1/3 left-0 w-96 h-96 opacity-50 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}></div>
+                <div className="absolute top-1/2 right-1/3 w-96 h-96 opacity-50 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}></div>
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <FadeIn delay={0}>
                     <div className="text-center mb-12">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-                            <Briefcase className="w-4 h-4 text-primary" />
-                            <span className="text-sm text-primary font-medium">My Work</span>
+                        <div
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+                            style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
+                        >
+                            <Briefcase className="w-4 h-4" style={{ color: '#FFB200' }} />
+                            <span className="text-sm font-medium" style={{ color: '#FFB200' }}>My Work</span>
                         </div>
                         <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4">
                             Featured Projects
@@ -93,9 +96,10 @@ const Projects = () => {
                                 <div
                                     className={`absolute inset-0 rounded-full transition-all duration-300 ${
                                         activeCategory === category
-                                            ? 'bg-primary/10 opacity-100'
+                                            ? 'opacity-100'
                                             : 'bg-white/5 border border-white/10 group-hover:bg-white/10'
                                     }`}
+                                    style={activeCategory === category ? { backgroundColor: '#FFB20010' } : {}}
                                 ></div>
 
                                 <div className="relative flex items-center gap-2">
@@ -104,7 +108,7 @@ const Projects = () => {
                                 </div>
 
                                 {activeCategory === category && (
-                                    <div className="absolute inset-0 rounded-full bg-primary blur-xl opacity-50 -z-10" />
+                                    <div className="absolute inset-0 rounded-full blur-xl opacity-50 -z-10" style={{ backgroundColor: '#FFB200' }} />
                                 )}
                             </button>
                         ))}
@@ -162,9 +166,10 @@ const Projects = () => {
                                         onClick={() => scrollToIndex(index)}
                                         className={`transition-all duration-300 rounded-full ${
                                             index === currentIndex
-                                                ? 'bg-primary w-6 h-2'
+                                                ? 'w-6 h-2'
                                                 : 'bg-white/30 w-2 h-2 hover:bg-white/50'
                                         }`}
+                                        style={index === currentIndex ? { backgroundColor: '#FFB200' } : {}}
                                         aria-label={`Go to slide ${index + 1}`}
                                     />
                                 ))}

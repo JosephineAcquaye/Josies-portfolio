@@ -41,11 +41,12 @@ const Navbar = () => {
                 <div className="flex items-center justify-between">
                     {/* Logo */}
                     <div className='flex items-center gap-4'>
-                        <Code className='w-6 h-6 text-primary' />
+                        <Code className='w-6 h-6' style={{ color: '#FFB200' }} />
 
                         <button
                             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth'})}
                             className="text-2xl font-bold bg-linear-to-r from-primary via-primary/50 to-primary/30 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+                            style={{ '--tw-gradient-from': '#FFB200', '--tw-gradient-via': '#FFB20080', '--tw-gradient-to': '#FFB2004D' }}
                             aria-label="home"
                         >
                             {PERSONAL_INFO.name.split(' ')[0]}
@@ -73,13 +74,14 @@ const Navbar = () => {
                     <div className="hidden md:flex items-center gap-2">
                         <button
                             onClick={() => handleNavClick('contact')}
-                            className="px-7 py-3.5 bg-white text-[#212121] font-medium text-base rounded-[17px] border-white hover:bg-white/90 transition-all duration-300"
+                            className="px-7 py-3.5 font-bold text-base rounded-[17px] border hover:opacity-90 transition-all duration-300"
+                            style={{ backgroundColor: '#FFB200', color: '#00214D', borderColor: '#FFB200' }}
                         >
                             Hire Me
                         </button>
                     </div>
 
-                    {/* Moblie Menu Button */}
+                    {/* Mobile Menu Button */}
                     <button 
                         onClick= {() => setIsMenuOpen(!isMenuOpen)}
                         className="md:hidden p-4 text-white hover:text-white/80 transition-colors"
@@ -111,7 +113,8 @@ const Navbar = () => {
                     ))}
                     <button
                        onClick={() => handleNavClick('contact')}
-                       className="w-full px-7 py-3.5 bg-white text-gray-900 font-medium text-base rounded-2xl border border-white hover:bg-white/90 transition-all duration-300 mt-2"
+                       className="w-full px-7 py-3.5 font-medium text-base rounded-2xl border hover:opacity-90 transition-all duration-300 mt-2"
+                       style={{ backgroundColor: '#FFB200', color: '#00214D', borderColor: '#FFB200' }}
                     >
                         Hire me 
                     </button>
