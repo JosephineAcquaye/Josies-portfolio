@@ -1,142 +1,89 @@
-import React from "react";
-import { Github, Linkedin, Twitter, Mail, MapPin, Heart } from "lucide-react";
-import { PERSONAL_INFO, SOCIAL_LINKS, NAV_LINKS } from "../../utils/constants";
-import { scrollToSection } from "../../hooks/useScrollSpy";
-import FadeIn from "../animations/FadeIn";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "../../utils/constants";
+import Marquee from "../ui/Marquee";
+
+const socials = [
+    { label: "LinkedIn", href: SOCIAL_LINKS.linkedin },
+    { label: "Behance", href: SOCIAL_LINKS.behance },
+    { label: "Email", href: SOCIAL_LINKS.email }
+];
 
 const Footer = () => {
-
-    const socialIcons = {
-        github: Github,
-        linkedin: Linkedin,
-        twitter: Twitter,
-    };
-
     return (
-        <footer className="relative bg-black overflow-hidden border-t border-white/10">
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20010' }} />
-                <div className="absolute bottom-0 right-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20010' }} />
-            </div>
+        <footer className="relative border-t hairline">
+            <Marquee text="Let's connect" repeat={5} />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                    <FadeIn delay={0}>
-                        <div>
-                            <h3
-                                className="text-3xl font-bold bg-linear-to-r from-primary/80 via-primary to-primary/80 bg-clip-text text-transparent mb-4"
-                                style={{ '--tw-gradient-from': '#FFB200CC', '--tw-gradient-via': '#FFB200', '--tw-gradient-to': '#FFB200CC' }}
-                            >
-                                {PERSONAL_INFO.name.split(' ')[0]}
-                            </h3>
-                            <p className="text-white/60 text-sm mb-6 leading-relaxed">
-                                {PERSONAL_INFO.tagline}
-                            </p>
+            <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8">
+                <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr]">
+                    {/* Location block */}
+                    <div>
+                        <p className="eyebrow text-tier-3 mb-4">(Based in)</p>
+                        <p className="text-lg leading-snug text-tier-1 uppercase">
+                            {PERSONAL_INFO.address}
+                            <br />
+                            Ghana
+                        </p>
+                        <p className="mt-6 text-sm text-tier-3 uppercase">
+                            Working globally
+                            <span className="ml-3 inline-block h-2 w-2 animate-float-dot rounded-full bg-primary align-middle" />
+                        </p>
+                    </div>
 
-                            <div className="space-y-3">
-                                <a
-                                    href={`mailto:${PERSONAL_INFO.email}`}
-                                    className="group flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300"
-                                    onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
-                                    onMouseLeave={e => e.currentTarget.style.borderColor = ''}
-                                >
-                                    <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFB20010' }}>
-                                        <Mail className="w-4 h-4" style={{ color: '#FFB200' }} />
-                                    </div>
-                                    <span className="text-white/70 text-sm group-hover:text-white transition-colors">{PERSONAL_INFO.email}</span>
-                                </a>
+                    {/* Elsewhere */}
+                    <div>
+                        <p className="eyebrow text-tier-3 mb-4">(Elsewhere)</p>
+                        <ul className="space-y-2">
+                            {socials.map((social) => (
+                                <li key={social.label}>
+                                    <a
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group inline-flex items-center gap-2 text-base text-tier-2 transition-colors duration-300 hover:text-primary"
+                                    >
+                                        {social.label}
+                                        <span className="text-xs opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                                            ↗
+                                        </span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-                                <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl">
-                                    <div className="p-2 bg-white/5 border border-white/10 rounded-lg">
-                                        <MapPin className="w-4 h-4" style={{ color: '#FFB200' }} />
-                                    </div>
-                                    <span className="text-white/70 text-sm">{PERSONAL_INFO.location}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </FadeIn>
-
-                    {/* Nav Links */}
-                    <FadeIn delay={100}>
-                        <div>
-                            <h4 className="text-lg font-semibold text-white mb-6">
-                                Quick Links
-                            </h4>
-                            <ul className="space-y-3">
-                                {NAV_LINKS.map((link) => (
-                                    <li key={link.id}>
-                                        <button
-                                            onClick={() => scrollToSection(link.id)}
-                                            className="group flex items-center gap-2 text-white/60 transition-all duration-300"
-                                            onMouseEnter={e => e.currentTarget.style.color = '#FFB200'}
-                                            onMouseLeave={e => e.currentTarget.style.color = ''}
-                                        >
-                                            <div
-                                                className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:w-2 transition-all duration-300"
-                                                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#FFB200'}
-                                                onMouseLeave={e => e.currentTarget.style.backgroundColor = ''}
-                                            />
-                                            <span className="text-sm">{link.label}</span>
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </FadeIn>
-
-                    {/* Social Links */}
-                    <FadeIn delay={200}>
-                        <div>
-                            <h4 className="font-semibold text-white mb-6 text-lg">
-                                Connect With Me
-                            </h4>
-                            <p className="text-white/60 text-sm mb-6 leading-relaxed">
-                                Let's connect and create something amazing.
-                            </p>
-                            <div className="flex flex-wrap gap-3">
-                                {Object.entries(SOCIAL_LINKS).map(([platform, url]) => {
-                                    const Icon = socialIcons[platform];
-                                    return Icon ? (
-                                        <a
-                                            key={platform}
-                                            href={url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="group relative p-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl hover:scale-110 transition-all duration-300"
-                                            onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20080'}
-                                            onMouseLeave={e => e.currentTarget.style.borderColor = ''}
-                                            aria-label={`Connect on ${platform}`}
-                                        >
-                                            <Icon
-                                                className="w-5 h-5 text-white/60 transition-colors duration-300"
-                                                onMouseEnter={e => e.currentTarget.style.color = '#FFB200'}
-                                                onMouseLeave={e => e.currentTarget.style.color = ''}
-                                            />
-                                            <div
-                                                className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/10 group-hover:to-primary/5 rounded-xl transition-all duration-300 pointer-events-none"
-                                                style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
-                                            />
-                                        </a>
-                                    ) : null;
-                                })}
-                            </div>
-                        </div>
-                    </FadeIn>
+                    {/* Direct */}
+                    <div>
+                        <p className="eyebrow text-tier-3 mb-4">(Direct)</p>
+                        <a
+                            href={SOCIAL_LINKS.email}
+                            className="block text-base break-words text-tier-1 transition-colors duration-300 hover:text-primary"
+                        >
+                            {PERSONAL_INFO.email}
+                        </a>
+                        <a
+                            href={`tel:${PERSONAL_INFO.phone}`}
+                            className="mt-2 block text-base text-tier-2 transition-colors duration-300 hover:text-primary"
+                        >
+                            {PERSONAL_INFO.phone}
+                        </a>
+                        <a
+                            href={PERSONAL_INFO.resume}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-6 inline-block rounded-full border hairline px-5 py-2.5 text-sm text-tier-2 transition-colors duration-300 hover:border-primary hover:text-primary"
+                        >
+                            Download CV
+                        </a>
+                    </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <FadeIn delay={300}>
-                    <div className="pt-8 border-t border-white/10">
-                        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                            <p className=" text-white/50 text-sm">
-                                © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.
-                            </p>
-                            <p className="text-sm text-white/50 flex items-center gap-2">
-                                Built with <Heart className="w-4 h-4 animate-pulse" style={{ color: '#FFB200', fill: '#FFB200' }} /> using React & Tailwind CSS.
-                            </p>
-                        </div>
-                    </div>
-                </FadeIn>
+                <div className="mt-16 flex flex-col gap-3 border-t hairline pt-6 text-xs text-tier-4 uppercase sm:flex-row sm:items-center sm:justify-between">
+                    <p>
+                        ©{PERSONAL_INFO.year} {PERSONAL_INFO.name}. All rights
+                        reserved.
+                    </p>
+                    <p>Designed and built from scratch — no template.</p>
+                    <p className="text-primary">/{PERSONAL_INFO.year}/</p>
+                </div>
             </div>
         </footer>
     );

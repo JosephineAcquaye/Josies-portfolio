@@ -1,29 +1,39 @@
 export const PERSONAL_INFO = {
     name: 'Josephine Naa Adorkor Acquaye',
+    firstName: 'Josephine',
     title: 'Full-Stack Developer & UI/UX Designer',
-    email: ' josephinenaaacquaye@gmail.com',
+    email: 'josephinenaaacquaye@gmail.com',
+    phone: '0202997060',
     location: 'Accra, Ghana',
-    tagline: 'Building modern Websites and Applications',
+    address: 'CP1, Ivory Street, Amasaman, Accra',
+    year: '2026',
+    tagline: 'I design the screens people actually understand.',
     resume: '/resume.pdf',
-    bio: [
-        "User-focused and detail-oriented Full-Stack Developer and UI/UX designer with a robust foundation in business psychology and organizational behavior. Proven ability to drive user engagement and streamline team processes through hands-on experience in project management, team coordination, and digital tool implementation."
-    ]
+    intro: "I'm Josephine Acquaye, a Full-Stack Developer and UI/UX Designer based in Accra, Ghana.",
+    summary:
+        'User-focused and detail-oriented, with a foundation in business psychology and organizational behaviour. I pair user research with front-end engineering — turning interviews, usability tests and analytics into interfaces people move through without friction.'
 };
 
 export const SOCIAL_LINKS = {
-    linkedin: 'www.linkedin.com/in/josephine-naa-adorkor-acquaye-03288438b'
+    linkedin: 'https://www.linkedin.com/in/josephine-naa-adorkor-acquaye-03288438b',
+    behance: 'https://www.behance.net/josephiacquaye',
+    email: 'mailto:josephinenaaacquaye@gmail.com'
 };
 
-export const ABOUT_STATS = [
-    {label: 'Experience', value: '6 months'},
-    {label: 'Projects Completed', value: '2'},
-    {label: 'Technologies', value: '8'}
+export const NAV_LINKS = [
+    { id: 'work', label: 'Work' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'stack', label: 'Stack' },
+    { id: 'approach', label: 'Approach' },
+    { id: 'contact', label: 'Contact' }
 ];
 
-export const NAV_LINKS = [
-    {id: 'about', label: 'About'},
-    {id: 'skills', label: 'Skills'},
-    {id: 'projects', label: 'Projects'},
-    {id: 'services', label: 'Services'},
-    {id: 'contact', label: 'Contact'}
+/* Figures drawn from the CV — nothing here is estimated. */
+export const METRICS = [
+    { value: '25%', label: 'Drop in bounce rate from A/B tested UI refinements' },
+    { value: '3+', label: 'Years across design, front-end and content roles' },
+    { value: '2', label: 'Production web apps shipped and live' },
+    { value: '4', label: 'Roles spanning research, design, build and delivery' },
+    { value: '9', label: 'Technologies in day-to-day rotation' },
+    { value: '1st', label: 'Quiz on Korea 2024 — Ghana preliminary rounds' }
 ];

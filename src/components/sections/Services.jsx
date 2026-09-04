@@ -1,140 +1,89 @@
-import React from "react";
+import { PERSONAL_INFO } from "../../utils/constants";
 import { services } from "../../data/services";
-import * as Icons from "lucide-react";
-import { Wrench } from "lucide-react";
-import FadeIn from "../animations/FadeIn";
+import HorizontalScroll from "../ui/HorizontalScroll";
+import Reveal from "../animations/Reveal";
+
+const ServicePanel = ({ service }) => (
+    <article className="group flex h-[68vh] max-h-[560px] w-[85vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[10px] bg-linear-to-b from-primary to-[#4A1F66] p-8 sm:w-[420px] lg:w-[460px] lg:p-10">
+        <div>
+            <div className="flex items-baseline justify-between gap-4">
+                <span className="text-xs text-white/70">({service.index})</span>
+                <span className="text-xs text-white/70">
+                    /{PERSONAL_INFO.year}/
+                </span>
+            </div>
+
+            <h3 className="mt-8 text-[2rem] leading-[1.05] text-white lg:text-[2.75rem]">
+                {service.title}
+            </h3>
+
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
+                {service.description}
+            </p>
+        </div>
+
+        <ul className="mt-8 border-t border-white/25 pt-5">
+            {service.deliverables.map((item, i) => (
+                <li
+                    key={item}
+                    className="flex items-baseline gap-4 border-b border-white/15 py-2.5 text-sm text-white/85 last:border-b-0"
+                >
+                    <span className="text-xs text-white/55">{i + 1}</span>
+                    {item}
+                </li>
+            ))}
+        </ul>
+    </article>
+);
 
 const Services = () => {
-    return <section id="services" className="relative py-20 bg-black overflow-hidden">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-1/4 left-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
-                    <div className="absolute bottom-1/4 right-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-20 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }}/>
+    return (
+        <section id="services" className="scroll-mt-24 py-20 sm:py-24">
+            {/* Header rail stays in the page gutter, above the moving band */}
+            <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+                <Reveal>
+                    <div className="flex items-baseline justify-between border-b hairline pb-5">
+                        <span className="eyebrow text-tier-3">(Design services)</span>
+                        <span className="eyebrow text-tier-4">/Scroll to pan/</span>
+                    </div>
+                </Reveal>
+            </div>
+
+            <HorizontalScroll className="items-stretch">
+                {/* Oversized lead panel, the way the reference opens its band */}
+                <div className="flex h-[68vh] max-h-[560px] w-[80vw] shrink-0 snap-start flex-col justify-end pr-4 sm:w-[520px] lg:w-[620px]">
+                    <p className="eyebrow text-tier-3">(What I do)</p>
+                    <h2 className="mt-6 text-[3.5rem] leading-[0.92] tracking-tighter text-primary sm:text-[5rem] lg:text-[7rem]">
+                        Services
+                        <br />@{PERSONAL_INFO.year.slice(-2)}
+                    </h2>
+                    <p className="mt-8 max-w-sm text-base leading-relaxed text-tier-3">
+                        Research, interface and build — offered separately or as
+                        one loop, from the first interview through to the
+                        deployed product.
+                    </p>
                 </div>
 
-            <div
-                className="absolute inset-0 opacity-[0.03]"
-                style={{
-                    backgroundImage: `
-                        linear-gradient(to right, white 1px, transparent 1px),
-                        linear-gradient(to bottom, white 1px, transparent 1px)
-                    `,
-                    backgroundSize: '30px 30px'
-                }}
-            />
+                {services.map((service) => (
+                    <ServicePanel key={service.id} service={service} />
+                ))}
 
-                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <FadeIn delay={0}>
-                         <div className="text-center mb-16">
-                            <div
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
-                                style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
-                            >
-                                <Wrench className="w-4 h-4" style={{ color: '#FFB200' }} />
-                                <span className="text-sm font-medium tracking-wider uppercase" style={{ color: '#FFB200' }}>What I offer</span>
-                            </div>
-                         
-                         <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4 max-w-2xl mx-auto">
-                            Built for innovation. Designed for results.
-                         </h2>
-                         <p className="text-lg text-white/60 max-w-xl mx-auto">
-                            Comprehensive solutions to transform your ideas into exceptional digital experiences.
-                         </p>
-                    </div>
-                    </FadeIn>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                        {services.slice(0, 2).map((service, index) => {
-                            const IconComponent = Icons[service.icon] || Icons.Code2;
-                            return (
-                                <FadeIn key={service.id} delay={100 + index * 100}>
-                                    <div
-                                        className="group relative bg-white/5 border border-white/10 rounded-3xl p-8 transition-all duration-300 h-full min-h-[280px] flex flex-col"
-                                        onMouseEnter={e => {
-                                            e.currentTarget.style.borderColor = '#FFB20030';
-                                            e.currentTarget.querySelector('h3').style.color = '#FFB200';
-                                        }}
-                                        onMouseLeave={e => {
-                                            e.currentTarget.style.borderColor = '';
-                                            e.currentTarget.querySelector('h3').style.color = '';
-                                        }}
-                                    >
-                                        <div className="mb-6">
-                                            <div
-                                                className="w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-                                                style={{ backgroundColor: '#FFB20020', border: '1px solid #FFB20030' }}
-                                            >
-                                                <IconComponent className="w-8 h-8" style={{ color: '#FFB200' }} />
-                                            </div>
-                                        </div>
-
-                                        <div className="flex-1">
-                                            <h3 className="text-2xl font-semibold text-white mb-3 transition-colors duration-300">
-                                                {service.title}
-                                            </h3>
-                                            <p className="text-white/60 leading-relaxed">
-                                                {service.description}
-                                            </p>
-                                        </div>
-
-                                        <div
-                                            className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-3xl transition-all duration-300 pointer-events-none"
-                                            style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
-                                        >
-                                        </div>
-                                    </div>
-                                </FadeIn>
-                            );
-                        })}   
-                    </div>  
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {services.slice(2).map((service, index) => {
-                            const IconComponent = Icons[service.icon] || Icons.Code2;
-                            return (
-                                <FadeIn key={service.id} delay={300 + index * 100}>
-                                    <div
-                                        className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300 h-full"
-                                        onMouseEnter={e => {
-                                            e.currentTarget.style.borderColor = '#FFB20030';
-                                            e.currentTarget.querySelector('h3').style.color = '#FFB200';
-                                        }}
-                                        onMouseLeave={e => {
-                                            e.currentTarget.style.borderColor = '';
-                                            e.currentTarget.querySelector('h3').style.color = '';
-                                        }}
-                                    >
-                                        <div className="mb-4">
-                                            <div
-                                                className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-                                                style={{ backgroundColor: '#FFB20020', border: '1px solid #FFB20030' }}
-                                            >
-                                                <IconComponent className="w-6 h-6" style={{ color: '#FFB200' }} />
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <h3 className="text-lg font-semibold text-white mb-2 transition-colors duration-300">
-                                                {service.title}
-                                            </h3>
-                                            <p className="text-sm text-white/60 leading-relaxed line-clamp-3">
-                                                {service.description}
-                                            </p>
-                                        </div>
-
-                                        <div
-                                            className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
-                                            style={{ '--tw-gradient-from': '#FFB20000', '--tw-gradient-to': '#FFB20005' }}
-                                        >
-                                        </div>                               
-                                    </div>
-                                </FadeIn>
-                            );
-                        })}
-                    </div>
-
-                 </div>
-            </section>
+                {/* Tail card closes the run */}
+                <div className="flex h-[68vh] max-h-[560px] w-[70vw] shrink-0 snap-start flex-col justify-end rounded-[10px] border hairline p-8 sm:w-[340px] lg:p-10">
+                    <p className="eyebrow text-tier-3">(Next)</p>
+                    <p className="mt-6 text-3xl leading-tight text-tier-1 lg:text-4xl">
+                        Something else in mind?
+                    </p>
+                    <a
+                        href={`mailto:${PERSONAL_INFO.email}`}
+                        className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm text-white transition-colors duration-300 hover:bg-primary-soft"
+                    >
+                        Let's talk ↗
+                    </a>
+                </div>
+            </HorizontalScroll>
+        </section>
+    );
 };
 
 export default Services;

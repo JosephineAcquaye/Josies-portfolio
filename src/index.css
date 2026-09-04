@@ -1,122 +1,156 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Urbanist", sans-serif;
+  --font-display: "Inter Tight", "Neue Montreal", Helvetica, Arial, sans-serif;
   --breakpoint-3xl: 1920px;
-  --color-primary: #8DFF69;
+
+  /* Core surface */
+  --color-ink: #111111;
+  --color-ink-soft: #171717;
+  --color-ink-line: #212121;
+
+  /* Accent (replaces the reference orange #FB4617) */
+  --color-primary: #722F99;
+  --color-primary-soft: #8E4CB8;
+
+  /* Supporting swatches used sparingly on chips */
+  --color-swatch-lime: #F0FFA3;
+  --color-swatch-violet: #A3A9FF;
+  --color-swatch-sky: #A3CDFF;
+  --color-swatch-pink: #FFA3FC;
 }
 
 @layer base {
-  html{
+  html {
     font-family: var(--font-display);
     scroll-behavior: smooth;
   }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #000000;
-  color: #ffffff;
-  overflow-x: hidden;
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #111111;
+    color: #ffffff;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
   }
 
-  /*Custom Scrollbar*/
+  /* Display type carries tight, negative tracking like the reference */
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
 
-  ::-webkit-scrollbar{
-    width: 10px;
+  ::selection {
+    background: #722F99;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a0a;
+    background: #111111;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #8DFF69, #6FE047);
-    border-radius: 5px;
+    background: #722F99;
+    border-radius: 100px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #A8FF8D, #5BC92E);
+    background: #8E4CB8;
   }
 
-/* Firefox Scrollbar */
-*{
-  scrollbar-width: thin;
-  scrollbar-color: #FFB200 #0a0a0a;
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #722F99 #111111;
+  }
 }
 
+@layer utilities {
+  /* Section eyebrow / parenthetical label */
+  /* Type treatment only — colour is applied with an explicit tier utility
+     so accent overrides (text-primary) are not fighting this rule. */
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
 
-/* Hide Scrollbar for Carousel */
-.hide-scrollbar {
--ms-overflow-style: none;
-scrollbar-width: none;
+  .text-tier-1 { color: #ffffff; }
+  .text-tier-2 { color: rgba(255, 255, 255, 0.75); }
+  .text-tier-3 { color: rgba(255, 255, 255, 0.55); }
+  .text-tier-4 { color: rgba(255, 255, 255, 0.35); }
+
+  .hairline { border-color: rgba(255, 255, 255, 0.12); }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Animation Key frames */
-
+/* Keyframes */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.3;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Utility Classes */
-.animate-fadeIn {
-  animation: fadeIn 0.5s ease-out;
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.animate-pulse {
-  animation: pulse 3s ease-in-out infinite;
+@keyframes float-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
 
-.animate-spin-slow {
-  animation: spin 8s linear infinite;
-}
+.animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+.animate-marquee { animation: marquee 28s linear infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+.animate-float-dot { animation: float-dot 2.4s ease-in-out infinite; }
 
-@keyframes spin  {
-  from{
-    transform: rotate(0deg);
-  }
-
-  to{
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-float-dot {
+    animation: none;
   }
 }
-
-/* Line Clamp */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-}; 

@@ -1,17 +1,34 @@
 export const services = [
     {
         id: 1,
-        icon: 'Layout',
-        title: 'Full-Stack Development',
-        description: 'Creating reponsive and performant web applications using React,Next.js,Convex, and morden Java scripts.'
-        
+        index: '01',
+        title: 'UI/UX Design',
+        description:
+            'Wireframes, interactive prototypes and high-fidelity mockups in Figma — flows drawn to survive a usability test, not just a review meeting.',
+        deliverables: ['Wireframes', 'Prototypes', 'UI style guide', 'Design system']
     },
-    
     {
         id: 2,
-        icon: 'Palette',
-        title: 'UI/UX Design',
-        description: 'Designing visually appealing user interfaces with a focus on usability,accessibility and modern design.'
-        
+        index: '02',
+        title: 'Front-end Development',
+        description:
+            'The design, built. React, Next.js and TypeScript with Tailwind — responsive, accessible, and shipped to production.',
+        deliverables: ['Responsive builds', 'Component library', 'Auth & data', 'Deployment']
+    },
+    {
+        id: 3,
+        index: '03',
+        title: 'UX Research & Testing',
+        description:
+            'Finding where people stall before a line of code is written, then proving the fix worked after launch.',
+        deliverables: ['User interviews', 'Usability testing', 'A/B testing', 'Analytics review']
+    },
+    {
+        id: 4,
+        index: '04',
+        title: 'Content & Delivery',
+        description:
+            'Keeping the work moving — content lifecycles, daily stand-ups and training that gets a team using the tools properly.',
+        deliverables: ['Content workflows', 'Stand-ups', 'Team training', 'Documentation']
     }
 ];

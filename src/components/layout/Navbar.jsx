@@ -1,130 +1,143 @@
-import React, {useState, useEffect} from "react";
-import {Code, Menu, X} from 'lucide-react'
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INFO } from "../../utils/constants";
+import { scrollToSection, useScrollSpy } from "../../hooks/useScrollSpy";
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState('');
-    
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
+    const activeSection = useScrollSpy(NAV_LINKS.map((link) => link.id));
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll); 
+    useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 40);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+    useEffect(() => {
+        document.body.style.overflow = isMenuOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isMenuOpen]);
 
     const handleNavClick = (sectionId) => {
-        scrollToSection(sectionId);
         setIsMenuOpen(false);
+        scrollToSection(sectionId);
     };
 
     return (
-        <nav
-            className={`fixed top-0 left-0 right-0 z-50 w-full py-4 transition-all duration-300 ${
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
                 isScrolled
-                    ? 'bg-black/30 backdrop-blur-lg'
-                    : 'bg-transparent'
+                    ? "border-b hairline bg-ink/80 backdrop-blur-xl"
+                    : "border-b border-transparent bg-transparent"
             }`}
-            style={{ transform: 'translate3d(0, 0, 0)' }}
         >
-            <div className="max-w-7xl mx-auto px-5">
-                <div className="flex items-center justify-between">
-                    {/* Logo */}
-                    <div className='flex items-center gap-4'>
-                        <Code className='w-6 h-6' style={{ color: '#FFB200' }} />
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
+                {/* Wordmark */}
+                <button
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="group flex items-baseline gap-2 text-left"
+                    aria-label="Back to top"
+                >
+                    <span className="text-xl leading-none font-medium tracking-tight text-tier-1">
+                        {PERSONAL_INFO.firstName}
+                    </span>
+                    <sup className="text-[0.6rem] text-primary transition-transform duration-500 group-hover:-translate-y-0.5">
+                        ®
+                    </sup>
+                    <span className="hidden text-xs text-tier-3 sm:inline">
+                        {PERSONAL_INFO.title}
+                    </span>
+                </button>
 
-                        <button
-                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth'})}
-                            className="text-2xl font-bold bg-linear-to-r from-primary via-primary/50 to-primary/30 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
-                            style={{ '--tw-gradient-from': '#FFB200', '--tw-gradient-via': '#FFB20080', '--tw-gradient-to': '#FFB2004D' }}
-                            aria-label="home"
-                        >
-                            {PERSONAL_INFO.name.split(' ')[0]}
-                        </button>
-                    </div>
-
-                    {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center gap-7">
-                        {NAV_LINKS.map((link) => (
+                {/* Desktop nav */}
+                <nav className="hidden items-center gap-1 md:flex">
+                    {NAV_LINKS.map((link, i) => (
+                        <span key={link.id} className="flex items-center">
                             <button
-                                key={link.id}
                                 onClick={() => handleNavClick(link.id)}
-                                className={`text-base font-medium transition-all duration-300 ${
+                                className={`px-3 py-1 text-sm transition-colors duration-300 ${
                                     activeSection === link.id
-                                        ? 'text-white'
-                                        : 'text-white/70 hover:text-white'
+                                        ? "text-primary"
+                                        : "text-tier-2 hover:text-tier-1"
                                 }`}
                             >
                                 {link.label}
                             </button>
-                        ))}
-                    </nav>
+                            {i === 1 && (
+                                <span className="text-xs text-primary">*</span>
+                            )}
+                            {i === NAV_LINKS.length - 2 && (
+                                <span className="px-1 text-xs text-tier-4">//</span>
+                            )}
+                        </span>
+                    ))}
+                </nav>
 
-                    {/* CTA Button */}
-                    <div className="hidden md:flex items-center gap-2">
-                        <button
-                            onClick={() => handleNavClick('contact')}
-                            className="px-7 py-3.5 font-bold text-base rounded-[17px] border hover:opacity-90 transition-all duration-300"
-                            style={{ backgroundColor: '#FFB200', color: '#00214D', borderColor: '#FFB200' }}
-                        >
-                            Hire Me
-                        </button>
-                    </div>
+                {/* Desktop CTA */}
+                <button
+                    onClick={() => handleNavClick("contact")}
+                    className="hidden rounded-full bg-primary px-6 py-2.5 text-sm text-white transition-colors duration-300 hover:bg-primary-soft md:block"
+                >
+                    Let's talk
+                </button>
 
-                    {/* Mobile Menu Button */}
-                    <button 
-                        onClick= {() => setIsMenuOpen(!isMenuOpen)}
-                        className="md:hidden p-4 text-white hover:text-white/80 transition-colors"
-                        aria-label="menu"
-                        aria-expanded={isMenuOpen}
-                    >
-                        {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
-                </div>
+                {/* Mobile trigger */}
+                <button
+                    onClick={() => setIsMenuOpen((open) => !open)}
+                    className="p-1 text-tier-1 md:hidden"
+                    aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isMenuOpen}
+                >
+                    {isMenuOpen ? (
+                        <X className="h-6 w-6" />
+                    ) : (
+                        <Menu className="h-6 w-6" />
+                    )}
+                </button>
             </div>
 
-            {/*Mobile Menu*/}
-            <div 
-                className={`md:hidden transition-all duration-300 overflow-hidden ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+            {/* Mobile panel */}
+            <div
+                className={`overflow-hidden border-t hairline bg-ink transition-all duration-500 md:hidden ${
+                    isMenuOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+                }`}
             >
-                <div className="bg-black/95 backdrop-blur-lg border-t border-white/10 px-5 py-6 space-y-3">
-                    {NAV_LINKS.map((link) => (
+                <div className="px-5 py-6">
+                    {NAV_LINKS.map((link, i) => (
                         <button
-                          key={link.id}
-                          onClick={() => handleNavClick(link.id)}
-                          className={`block w-full text-left px-4 py-3 rounded-lg font-medium transition-all duration-300 ${activeSection === link.id
-                            ? 'text-white bg-white/10'
-                            : 'text-white/70 hover:text-white hover:bg-white/5'
-                          }`}
+                            key={link.id}
+                            onClick={() => handleNavClick(link.id)}
+                            className="flex w-full items-baseline gap-4 border-b hairline py-4 text-left last:border-b-0"
                         >
-                            {link.label}
+                            <span className="eyebrow text-tier-4">
+                                (0{i + 1})
+                            </span>
+                            <span
+                                className={`text-2xl ${
+                                    activeSection === link.id
+                                        ? "text-primary"
+                                        : "text-tier-1"
+                                }`}
+                            >
+                                {link.label}
+                            </span>
                         </button>
                     ))}
+
                     <button
-                       onClick={() => handleNavClick('contact')}
-                       className="w-full px-7 py-3.5 font-medium text-base rounded-2xl border hover:opacity-90 transition-all duration-300 mt-2"
-                       style={{ backgroundColor: '#FFB200', color: '#00214D', borderColor: '#FFB200' }}
+                        onClick={() => handleNavClick("contact")}
+                        className="mt-6 w-full rounded-full bg-primary px-6 py-3.5 text-sm text-white"
                     >
-                        Hire me 
+                        Let's talk
                     </button>
-
                 </div>
-
             </div>
-        
-        </nav>
-    )
-}
+        </header>
+    );
+};
 
 export default Navbar;

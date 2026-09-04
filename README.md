@@ -1,16 +1,60 @@
-# React + Vite
+# Josephine Acquaye — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for Josephine Naa Adorkor Acquaye, Full-Stack Developer & UI/UX Designer.
+Built with React 19, Vite and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## Design language
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Dark editorial layout — near-black `#111111` ground, white text in three opacity tiers
+(100% / 75% / 55%), hairline rules instead of cards, oversized display type with tight
+negative tracking, parenthetical section labels `(Selected work)`, slashed notes
+`/From zero to one/`, zero-padded index numbers, and scrolling marquee bands.
 
-## React Compiler
+Accent colour: **`#722F99`** (`--color-primary`), used for the CTA pill, numerals,
+active nav state and hover transitions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Typeface: **Inter Tight** — a neo-grotesque substitute for PP Neue Montreal.
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Section | Component | Content source |
+| --- | --- | --- |
+| Hero | `sections/Hero.jsx` | `utils/constants.js` |
+| By the numbers | `sections/Metrics.jsx` | `utils/constants.js` → `METRICS` |
+| Selected work | `sections/Work.jsx` | `data/projects.js` |
+| Point of view | `sections/Statement.jsx` | `data/approach.js` → `principles` |
+| Experience | `sections/Experience.jsx` | `data/experience.js` |
+| Stack | `sections/Stack.jsx` | `data/stack.js` |
+| How I work | `sections/Approach.jsx` | `data/approach.js` |
+| Education | `sections/Education.jsx` | `data/education.js` |
+| Contact | `sections/Contact.jsx` | `utils/constants.js` |
+
+All copy lives in `src/data/` and `src/utils/constants.js` — edit those to update the
+site; the components take no hard-coded content.
+
+## Shared pieces
+
+- `ui/Section.jsx` — vertical rhythm and page gutter
+- `ui/SectionHeading.jsx` — eyebrow + slashed note + display heading
+- `ui/Marquee.jsx` — seamless scrolling band
+- `ui/RotatingBadge.jsx` — circular SVG text CTA
+- `animations/Reveal.jsx` — IntersectionObserver scroll reveal
+- `hooks/useScrollSpy.js` — active-section tracking and smooth scroll
+
+Motion is disabled under `prefers-reduced-motion`.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build
+npm run preview
+npm run lint
+```
+
+## Assets
+
+- `public/resume.pdf` — the CV served by the "Download CV" links
+- `public/dev-portrait.png` — hero image
+- `public/images/projects/` — project imagery

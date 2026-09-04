@@ -1,268 +1,117 @@
-import React, { useState } from 'react';
-import { Mail, MapPin, Github, Linkedin, Twitter, Send, MessageSquare } from 'lucide-react';
-import { PERSONAL_INFO, SOCIAL_LINKS } from '../../utils/constants';
-import FadeIn from '../animations/FadeIn';
+import { ArrowUpRight } from "lucide-react";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "../../utils/constants";
+import Reveal from "../animations/Reveal";
+import RotatingBadge from "../ui/RotatingBadge";
+import Section from "../ui/Section";
+
+const channels = [
+    { label: "Email", value: PERSONAL_INFO.email, href: SOCIAL_LINKS.email },
+    { label: "Phone", value: PERSONAL_INFO.phone, href: `tel:${PERSONAL_INFO.phone}` },
+    { label: "LinkedIn", value: "Josephine Naa Adorkor Acquaye", href: SOCIAL_LINKS.linkedin },
+    { label: "Behance", value: "behance.net/josephiacquaye", href: SOCIAL_LINKS.behance }
+];
 
 const Contact = () => {
-
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: ''
-    });
-    const [status, setStatus] = useState({ type: '', message: '' });
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-
-        if (!formData.name || !formData.email || !formData.message) {
-            setStatus({ type: 'error', message: 'Please fill in all fields' });
-            return;
-        }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(formData.email)) {
-            setStatus({ type: 'error', message: 'Please enter a valid email' });
-            return;
-        }
-
-        setStatus({ type: 'success', message: "Message sent successfully! I'll get back to you soon" });
-        setFormData({ name: '', email: '', message: '' });
-
-        setTimeout(() => setStatus({ type: '', message: '' }), 5000);
-    };
-
-    const socialIcons = {
-        github: Github,
-        linkedin: Linkedin,
-        twitter: Twitter,
-    };
-
     return (
-        <section id="contact" className="relative py-20 bg-black overflow-hidden">
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }} />
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20020' }} />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 rounded-full blur-3xl" style={{ backgroundColor: '#FFB20010' }} />
-            </div>
+        <Section id="contact" className="grain overflow-hidden">
+            <Reveal>
+                <div className="flex items-baseline justify-between border-b hairline pb-5">
+                    <span className="eyebrow text-tier-3">(Contact)</span>
+                    <span className="eyebrow text-primary">
+                        /Open to work {PERSONAL_INFO.year}/
+                    </span>
+                </div>
+            </Reveal>
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <FadeIn delay={0}>
-                    <div className="text-center mb-16">
-                        <div
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
-                            style={{ backgroundColor: '#FFB20010', border: '1px solid #FFB20030' }}
-                        >
-                            <MessageSquare className="w-4 h-4" style={{ color: '#FFB200' }} />
-                            <span className="text-sm font-medium tracking-wider uppercase" style={{ color: '#FFB200' }}>Get In Touch</span>
-                        </div>
-                        <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4">
-                            Let's Work Together
+            <div className="mt-14 grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+                <div>
+                    <Reveal delay={80}>
+                        <h2 className="max-w-3xl text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-[4rem]">
+                            Have something you want{" "}
+                            <span className="text-primary">built properly</span>?
+                            Let's talk it through.
                         </h2>
-                        <p className="text-lg text-white/60 max-w-2xl mx-auto">
-                            Have a project in mind? Let's discuss how we can bring your ideas to life.
+                    </Reveal>
+
+                    <Reveal delay={140}>
+                        <p className="mt-8 max-w-xl text-base leading-relaxed text-tier-3">
+                            Available for product design and front-end roles,
+                            and for freelance work. Based in{" "}
+                            {PERSONAL_INFO.location} — open to remote teams and
+                            to relocation.
                         </p>
-                    </div>
-                </FadeIn>
+                    </Reveal>
 
-                <div className="grid md:grid-cols-2 gap-12">
-                    {/* Contact Form */}
-                    <FadeIn delay={100}>
-                        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div>
-                                    <label htmlFor="name" className="block text-sm font-medium text-white/80 mb-2">
-                                        Name
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300"
-                                        style={{ '--tw-ring-color': '#FFB20050' }}
-                                        placeholder="Your name"
-                                    />
-                                </div>
-                                <div>
-                                    <label htmlFor="email" className="block text-sm font-medium text-white/80 mb-2">
-                                        Email
-                                    </label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300"
-                                        style={{ '--tw-ring-color': '#FFB20050' }}
-                                        placeholder="your.email@example.com"
-                                    />
-                                </div>
+                    <Reveal delay={200}>
+                        <div className="mt-10 flex flex-wrap items-center gap-4">
+                            <a
+                                href={SOCIAL_LINKS.email}
+                                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm text-white transition-colors duration-300 hover:bg-primary-soft"
+                            >
+                                Start a conversation
+                                <ArrowUpRight className="h-4 w-4" />
+                            </a>
 
-                                <div>
-                                    <label htmlFor="message" className="block text-sm font-medium text-white/80 mb-2">
-                                        Message
-                                    </label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        rows={5}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:border-primary/50 transition-all duration-300 resize-none"
-                                        style={{ '--tw-ring-color': '#FFB20050' }}
-                                        placeholder="Tell me about your project...."
-                                    />
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    className="w-full px-6 py-3 font-bold rounded-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 group"
-                                    style={{
-                                        backgroundColor: '#FFB200',
-                                        color: '#00214D',
-                                        '--tw-shadow-color': '#FFB20030'
-                                    }}
-                                >
-                                    <span>Send Message</span>
-                                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                                </button>
-
-                                {status.message && (
-                                    <div
-                                        className={`p-4 rounded-xl ${status.type === 'success'
-                                            ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-                                            : 'bg-red-500/10 border border-red-500/20 text-red-400'
-                                        }`}
-                                    >
-                                        {status.message}
-                                    </div>
-                                )}
-                            </form>
+                            <a
+                                href={PERSONAL_INFO.resume}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border hairline px-7 py-3.5 text-sm text-tier-2 transition-colors duration-300 hover:border-primary hover:text-primary"
+                            >
+                                Download CV
+                                <ArrowUpRight className="h-4 w-4" />
+                            </a>
                         </div>
-                    </FadeIn>
+                    </Reveal>
+                </div>
 
-                    {/* Contact Info */}
-                    <FadeIn delay={200}>
-                        <div className="space-y-8">
-                            <div>
-                                <h3 className="text-2xl font-semibold text-white mb-4">
-                                    Let's Connect
-                                </h3>
-                                <p className="text-white/60 leading-relaxed">
-                                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!
-                                </p>
-                            </div>
-
-                            {/* Info Cards */}
-                            <div className="space-y-4">
-                                {/* Email Card */}
-                                <div
-                                    className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
-                                    onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
-                                    onMouseLeave={e => e.currentTarget.style.borderColor = ''}
-                                >
-                                    <div className="flex items-start gap-4">
-                                        <div
-                                            className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border rounded-xl"
-                                            style={{
-                                                '--tw-gradient-from': '#FFB20020',
-                                                '--tw-gradient-to': '#FFB20020',
-                                                borderColor: '#FFB20030'
-                                            }}
-                                        >
-                                            <Mail className="w-6 h-6" style={{ color: '#FFB200' }} />
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-sm text-white/60 mb-1">Email</p>
-                                            <a
-                                                href={`mailto:${PERSONAL_INFO.email}`}
-                                                className="text-white hover:text-[#A8FF8D] transition-colors font-medium"
-                                            >
-                                                {PERSONAL_INFO.email}
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div
-                                        className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
-                                        style={{
-                                            '--tw-gradient-from': '#FFB20000',
-                                            '--tw-gradient-to': '#FFB20000'
-                                        }}
-                                    />
+                {/* Channel index */}
+                <div>
+                    {channels.map((channel, i) => (
+                        <Reveal key={channel.label} delay={i * 70}>
+                            <a
+                                href={channel.href}
+                                target={
+                                    channel.href.startsWith("http")
+                                        ? "_blank"
+                                        : undefined
+                                }
+                                rel={
+                                    channel.href.startsWith("http")
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                }
+                                className="group flex items-start justify-between gap-6 border-b hairline py-5 transition-colors duration-500 first:border-t hover:border-primary"
+                            >
+                                <div>
+                                    <span className="eyebrow text-tier-3">
+                                        ({String(i + 1).padStart(2, "0")})
+                                    </span>
+                                    <p className="mt-2 text-base break-all text-tier-1 transition-colors duration-500 group-hover:text-primary">
+                                        {channel.value}
+                                    </p>
                                 </div>
+                                <span className="shrink-0 pt-1 text-xs text-tier-4">
+                                    {channel.label}
+                                </span>
+                            </a>
+                        </Reveal>
+                    ))}
 
-                                {/* Location Card */}
-                                <div
-                                    className="group relative bg-white/5 border border-white/10 rounded-2xl p-6 transition-all duration-300"
-                                    onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20030'}
-                                    onMouseLeave={e => e.currentTarget.style.borderColor = ''}
-                                >
-                                    <div className="flex items-start gap-4">
-                                        <div
-                                            className="p-3 bg-linear-to-br from-primary/20 to-primary/20 border rounded-xl"
-                                            style={{
-                                                '--tw-gradient-from': '#FFB20020',
-                                                '--tw-gradient-to': '#FFB20020',
-                                                borderColor: '#FFB20030'
-                                            }}
-                                        >
-                                            <MapPin className="w-6 h-6" style={{ color: '#FFB200' }} />
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-sm text-white/60 mb-1">Location</p>
-                                            <p className="text-white font-medium">{PERSONAL_INFO.location}</p>
-                                        </div>
-                                    </div>
-                                    <div
-                                        className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/5 rounded-2xl transition-all duration-300 pointer-events-none"
-                                        style={{
-                                            '--tw-gradient-from': '#FFB20000',
-                                            '--tw-gradient-to': '#FFB20000'
-                                        }}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Social Links */}
-                            <div>
-                                <p className="text-sm text-white/60 mb-4">Connect with me</p>
-                                <div className="flex gap-4">
-                                    {Object.entries(SOCIAL_LINKS).slice(0, 3).map(([platform, url]) => {
-                                        const Icon = socialIcons[platform];
-                                        return Icon ? (
-                                            <a
-                                                key={platform}
-                                                href={url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 hover:scale-110 transition-all duration-300 group"
-                                                onMouseEnter={e => e.currentTarget.style.borderColor = '#FFB20080'}
-                                                onMouseLeave={e => e.currentTarget.style.borderColor = ''}
-                                            >
-                                                <Icon
-                                                    className="w-6 h-6 text-white/60 transition-colors"
-                                                    style={{ color: undefined }}
-                                                    onMouseEnter={e => e.currentTarget.style.color = '#FFB200'}
-                                                    onMouseLeave={e => e.currentTarget.style.color = ''}
-                                                />
-                                            </a>
-                                        ) : null;
-                                    })}
-                                </div>
-                            </div>
+                    <Reveal delay={300}>
+                        <div className="mt-10 flex justify-start lg:justify-end">
+                            <RotatingBadge
+                                label="AVAILABLE FOR WORK • SAY HELLO • "
+                                size={132}
+                                onClick={() => {
+                                    window.location.href = SOCIAL_LINKS.email;
+                                }}
+                            />
                         </div>
-                    </FadeIn>
+                    </Reveal>
                 </div>
             </div>
-        </section>
+        </Section>
     );
 };
 
